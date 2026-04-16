@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>愛的本質 · The Nature of Love</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #faf6f0;
+    --bg-card: #ffffff;
+    --bg-card-alt: #fcfaf8;
+    --text: #2c2420;
+    --text-secondary: #6b5e54;
+    --accent: #b8553a;
+    --accent-light: #e8c8b8;
+    --accent-pale: #f3e8e0;
+    --accent-mute: rgba(184, 85, 58, 0.05);
+    --border: #e6ddd4;
+    --shadow: 0 4px 20px rgba(44,36,32,0.06);
+    --shadow-sm: 0 2px 10px rgba(44,36,32,0.04);
+    --max-w: 720px;
+    --spacing: clamp(1.2rem, 5vw, 2.5rem);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 18px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'LXGW WenKai TC', 'Noto Serif TC', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.95;
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .latin-font { font-family: 'Crimson Pro', Georgia, serif; }
+
+  /* Toolbar */
+  .toolbar {
+    position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: flex-end;
+    gap: 0.5rem; padding: 0.5rem 0.8rem;
+    background: rgba(250, 246, 240, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .font-size-group {
+    display: flex; align-items: center;
+    border: 1px solid var(--border); border-radius: 8px;
+    overflow: hidden; background: var(--bg-card);
+  }
+  .fs-btn {
+    width: 36px; height: 36px; border: none; background: transparent;
+    color: var(--text-secondary); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-family: Georgia, serif; transition: all 0.15s;
+  }
+  .fs-btn:hover { background: var(--accent-pale); color: var(--accent); }
+  .fs-btn:active { transform: scale(0.92); }
+  .fs-label {
+    font-size: 0.75rem; color: var(--text-secondary); min-width: 34px;
+    text-align: center; font-family: Georgia, serif; font-weight: 600;
+    user-select: none;
+  }
+  .fs-divider { width: 1px; height: 20px; background: var(--border); }
+
+  .theme-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-card);
+    color: var(--text-secondary); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; transition: all 0.2s ease;
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-pale); }
+
+  /* Hero */
+  .hero {
+    padding: clamp(4.5rem, 13vw, 8rem) var(--spacing) clamp(1.5rem, 6vw, 3rem);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, var(--accent-light) 0%, transparent 70%);
+    opacity: 0.3; pointer-events: none;
+  }
+  .hero-label {
+    font-size: 0.75rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.2rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-label::before, .hero-label::after {
+    content: ''; display: block; width: 20px; height: 1px; background: var(--accent); opacity: 0.5;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    font-weight: 700; line-height: 1.3; margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+  .hero .subtitle {
+    font-style: italic; font-size: clamp(1.15rem, 3vw, 1.4rem);
+    color: var(--text-secondary); margin-bottom: 2rem;
+  }
+  .hero .meta {
+    display: inline-block; padding: 0.4rem 1rem;
+    border-radius: 20px; background: var(--bg-card); border: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--text-secondary); letter-spacing: 0.08em;
+  }
+
+  /* Reading guide card */
+  .reading-guide {
+    max-width: var(--max-w);
+    margin: 0 auto 2rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .reading-guide .rg-label {
+    font-size: 0.7rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 700; margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .reading-guide .rg-label::before {
+    content: '✦'; font-size: 0.9rem; letter-spacing: 0;
+  }
+  .reading-guide .rg-line {
+    font-size: 0.92rem; line-height: 1.8; color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+  .reading-guide .rg-line:last-child { margin-bottom: 0; }
+  .reading-guide .rg-line b { color: var(--text); font-weight: 700; }
+  .reading-guide .rg-arrow { display: inline-block; margin: 0 0.4rem; color: var(--accent); font-weight: 700; }
+  .reading-guide-wrap { padding: 0 var(--spacing); }
+
+  /* Session nav */
+  .session-nav {
+    display: flex; max-width: var(--max-w); gap: 1rem;
+    margin: 0 auto 2rem; padding: 0 var(--spacing);
+  }
+  .session-nav a {
+    flex: 1; text-align: center; padding: 1rem 0.5rem;
+    color: var(--text-secondary); text-decoration: none;
+    border: 1px solid var(--border); background: var(--bg-card);
+    border-radius: 12px; transition: all 0.3s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .session-nav a.active {
+    border-color: var(--accent); background: var(--accent-mute);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .session-nav a:hover:not(.active) {
+    border-color: var(--accent-light); transform: translateY(-2px); box-shadow: var(--shadow-sm);
+  }
+  .session-nav a .tab-title {
+    font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem;
+    color: inherit;
+  }
+  .session-nav a.active .tab-title { color: var(--accent); }
+  .session-nav a .tab-date {
+    font-size: 0.72rem; opacity: 0.8; letter-spacing: 0.05em;
+  }
+
+  /* Content */
+  .content {
+    max-width: var(--max-w); margin: 0 auto;
+    padding: 0 var(--spacing) 5rem;
+  }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.5s ease-out forwards; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .session-title {
+    font-size: clamp(1.8rem, 5.5vw, 2.4rem);
+    font-weight: 700; line-height: 1.35;
+    margin: 1rem 0 2rem;
+    text-align: center;
+    color: var(--accent);
+  }
+
+  .section-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 3.5rem 0 2rem;
+  }
+  .section-divider .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--accent-light), transparent); }
+  .section-divider .divider-label {
+    font-size: 0.9rem; letter-spacing: 0.3em;
+    color: var(--accent); font-weight: 700;
+    padding: 0.4rem 1.5rem;
+    background: var(--accent-mute);
+    border: 1px solid var(--accent-pale);
+    border-radius: 30px; white-space: nowrap;
+  }
+
+  h2 {
+    font-size: clamp(1.3rem, 4vw, 1.6rem);
+    font-weight: 700; line-height: 1.4; margin: 2rem 0 1rem;
+    color: var(--accent);
+  }
+
+  p { margin-bottom: 1.6rem; text-align: justify; word-break: break-word; line-height: 2; }
+  
+  /* Highlighted emphasis text */
+  p b { 
+    color: var(--accent); 
+    font-weight: 700; 
+  }
+
+  /* Concept Cards (Upgraded) */
+  .concept {
+    background: var(--bg-card); 
+    border: 1px solid var(--border);
+    padding: 1.5rem; margin: 2.2rem 0;
+    border-radius: 12px; box-shadow: var(--shadow-sm);
+    position: relative; overflow: hidden;
+  }
+  .concept::before {
+    content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+    background: var(--accent);
+  }
+  .concept .concept-title {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--accent); margin-bottom: 0.8rem; 
+  }
+  .concept .concept-title::before {
+    content: '✧'; font-size: 1.2rem;
+  }
+  .concept .concept-tag {
+    font-size: 0.7rem; font-weight: normal; color: var(--text-secondary);
+    background: var(--accent-pale); padding: 0.2rem 0.6rem; border-radius: 4px;
+    letter-spacing: 0.05em; margin-left: auto; font-style: normal;
+  }
+  .concept p { margin-bottom: 0; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.8; }
+
+  /* Contrast Boxes (For 有人話 vs 佢話) */
+  .contrast-grid {
+    display: grid; gap: 1.2rem; margin: 2rem 0;
+  }
+  .contrast-item {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .contrast-they, .contrast-he {
+    padding: 1.2rem 1.5rem; font-size: 0.95rem; line-height: 1.8;
+  }
+  .contrast-they {
+    background: var(--bg-card-alt); color: var(--text-secondary);
+    border-right: 1px solid var(--border);
+  }
+  .contrast-he {
+    background: var(--accent-mute); color: var(--text); font-weight: 600;
+  }
+  .contrast-label {
+    display: block; font-size: 0.75rem; letter-spacing: 0.1em; 
+    color: var(--accent); margin-bottom: 0.5rem; font-weight: 700;
+  }
+
+  /* Viewpoint & Rebuttal List (For Session 1) */
+  .rebuttal-list { margin: 2rem 0; display: flex; flex-direction: column; gap: 1.5rem; }
+  .rebuttal-item {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; position: relative;
+  }
+  .rebuttal-num {
+    position: absolute; top: -12px; left: 1.5rem;
+    background: var(--accent); color: #fff; font-family: Georgia, serif;
+    width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-size: 0.8rem; font-weight: bold;
+  }
+  .rebuttal-myth {
+    font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1rem;
+    padding-bottom: 1rem; border-bottom: 1px dashed var(--border);
+  }
+  .rebuttal-fact {
+    font-size: 0.95rem; color: var(--text); font-weight: 600;
+  }
+  .rebuttal-fact::before {
+    content: 'Singer 觀點：'; display: block; font-size: 0.75rem; color: var(--accent);
+    margin-bottom: 0.3rem; letter-spacing: 0.1em;
+  }
+
+  /* Story / Anecdote Box */
+  .story-box {
+    background: var(--bg-card-alt); border-radius: 12px;
+    padding: 1.5rem 1.8rem; margin: 2rem 0; font-style: italic;
+    border-left: 4px solid var(--accent-light);
+  }
+  .story-box p:last-child { margin-bottom: 0; }
+
+  /* Dialogue Box */
+  .dialogue-box {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem; margin: 2rem 0;
+  }
+  .dialogue-line { margin-bottom: 0.8rem; font-size: 0.95rem; display: flex; gap: 0.8rem; }
+  .dialogue-line:last-child { margin-bottom: 0; }
+  .d-speaker { font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .d-text { color: var(--text); }
+
+  /* Blockquote Enhancement */
+  blockquote {
+    position: relative; font-style: italic; font-size: 1.1rem; line-height: 1.9;
+    color: var(--text); margin: 2.5rem 0; padding: 1rem 2rem;
+    z-index: 1;
+  }
+  blockquote::before {
+    content: '“'; position: absolute; top: -1.5rem; left: 0.5rem;
+    font-family: Georgia, serif; font-size: 5rem; color: var(--accent-light);
+    opacity: 0.3; z-index: -1; line-height: 1;
+  }
+  blockquote p { margin-bottom: 0; }
+
+  .sep {
+    text-align: center; margin: 3rem 0;
+    color: var(--accent-light); font-size: 1.5rem; letter-spacing: 0.8em;
+  }
+
+  /* YOUTUBE Fallback Card (Direct Display) */
+  .youtube-fallback {
+    display: flex; background: var(--bg-card); border-radius: 12px;
+    padding: 1.3rem 1.1rem; margin: 0 0 1.5rem; box-shadow: var(--shadow-sm);
+    align-items: center; gap: 1rem; text-decoration: none; color: var(--text);
+    transition: transform 0.2s ease, box-shadow 0.2s ease; border: 1px solid var(--border);
+  }
+  .youtube-fallback:hover {
+    transform: translateY(-2px); box-shadow: var(--shadow);
+  }
+  .youtube-fallback-icon {
+    width: 52px; height: 52px; background: #ff0000; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .youtube-fallback-icon svg { width: 28px; height: 28px; fill: #fff; }
+  .youtube-fallback-info { flex: 1; min-width: 0; }
+  .youtube-fallback-info .yf-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .youtube-fallback-info .yf-sub { font-size: 0.75rem; color: var(--text-secondary); }
+  .youtube-fallback-arrow { color: var(--accent); font-size: 1.5rem; flex-shrink: 0; }
+
+  .youtube-caption {
+    font-size: 0.8rem; color: var(--text-secondary);
+    text-align: center; margin: 0 0 2.5rem; letter-spacing: 0.05em;
+  }
+
+  /* Closing poem card */
+  .closing-poem {
+    text-align: center; margin: 3rem 0; padding: 2.5rem 2rem;
+    background: linear-gradient(to bottom, var(--bg-card), var(--accent-mute));
+    border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--accent-pale);
+  }
+  .closing-poem .en-line {
+    font-family: 'Crimson Pro', Georgia, serif; font-style: italic; font-weight: 600;
+    font-size: 1.25rem; line-height: 1.7; color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .closing-poem .zh-line {
+    font-size: 1.1rem; color: var(--text); margin-top: 0.8rem; line-height: 1.9; font-weight: 700;
+  }
+  .closing-poem hr {
+    border: none; border-top: 1px dashed var(--accent-light); margin: 1.5rem auto; width: 30%;
+  }
+
+  /* Back to top banner */
+  .back-to-top-banner {
+    max-width: var(--max-w); margin: 3rem auto 2rem; padding: 0 var(--spacing); text-align: center;
+  }
+  .back-to-top-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.6rem;
+    background: var(--bg-card); border: 1px solid var(--accent-light); border-radius: 30px;
+    color: var(--accent); font-family: inherit; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; transition: all 0.25s ease; box-shadow: var(--shadow-sm);
+  }
+  .back-to-top-btn:hover {
+    border-color: var(--accent); background: var(--accent); color: #fff;
+    transform: translateY(-2px); box-shadow: 0 6px 20px rgba(184,85,58,0.25);
+  }
+  .back-to-top-btn:active { transform: translateY(0) scale(0.98); }
+  .back-to-top-btn svg {
+    width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center; padding: 2rem var(--spacing) 4rem;
+    font-size: 0.8rem; color: var(--text-secondary); letter-spacing: 0.1em;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: var(--accent); z-index: 300;
+    transition: width 0.15s linear; width: 0;
+  }
+
+  /* Floating scroll button */
+  .scroll-fab {
+    position: fixed; bottom: 2rem; right: 1.5rem; z-index: 90;
+    width: 52px; height: 52px; border-radius: 50%;
+    border: none; background: var(--accent); color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(184,85,58,0.35);
+    transition: transform 0.25s ease, opacity 0.25s ease, background 0.3s;
+    opacity: 0; pointer-events: none;
+  }
+  .scroll-fab.visible { opacity: 0.92; pointer-events: auto; }
+  .scroll-fab.visible:hover { transform: scale(1.08); opacity: 1; }
+  .scroll-fab.visible:active { transform: scale(0.95); }
+  .scroll-fab.at-bottom { transform: rotate(180deg); }
+  .scroll-fab.at-bottom:hover { transform: rotate(180deg) scale(1.08); }
+  .scroll-fab svg {
+    width: 22px; height: 22px; fill: none;
+    stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Dark mode overrides applied by JS */
+  .dark-mode {
+    --bg: #1a1614; --bg-card: #252019; --bg-card-alt: #1f1a15;
+    --text: #e8e0d8; --text-secondary: #a89888;
+    --accent: #d4775e; --accent-light: #5c3c32; --accent-pale: #3a2820; --accent-mute: rgba(212, 119, 94, 0.1);
+    --border: #3a3028; --shadow: 0 4px 20px rgba(0,0,0,0.4); --shadow-sm: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .dark-mode .toolbar { background: rgba(26, 22, 20, 0.85); }
+
+  @media (max-width: 600px) {
+    .contrast-item { grid-template-columns: 1fr; }
+    .contrast-they { border-right: none; border-bottom: 1px dashed var(--border); }
+    .session-nav { flex-direction: column; gap: 0.8rem; }
+    .hero { padding: 4.5rem 1.2rem 1.5rem; }
+    .content { padding: 0 1.2rem 5rem; }
+    blockquote { padding: 1rem 1.5rem; font-size: 1.05rem; }
+    .concept { padding: 1.2rem; }
+    .closing-poem { padding: 1.5rem 1rem; }
+    .scroll-fab { bottom: 1.2rem; right: 1.2rem; width: 48px; height: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="toolbar">
+  <div class="font-size-group">
+    <button class="fs-btn" id="fontDec" style="font-size:0.7rem;" aria-label="Decrease font size">A</button>
+    <div class="fs-divider"></div>
+    <span class="fs-label" id="fontSizeLabel">18</span>
+    <div class="fs-divider"></div>
+    <button class="fs-btn" id="fontInc" style="font-size:1.1rem;" aria-label="Increase font size">A</button>
+  </div>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">☽</button>
+</div>
+
+<header class="hero">
+  <div class="hero-label">書識圈讀書會</div>
+  <h1>愛的本質</h1>
+  <div class="subtitle latin-font">The Nature of Love — Irving Singer</div>
+  <div class="meta">第一冊：由柏拉圖到路德 · 共兩場分享</div>
+</header>
+
+<div class="reading-guide-wrap">
+  <div class="reading-guide">
+    <div class="rg-label">閱讀指南 · Reading Sequence</div>
+    <div class="rg-line">兩場分享可獨立閱讀，亦可按以下順序細味：</div>
+    <div class="rg-line">如想<b>先甜後苦</b>（由現代啟發切入、再回溯哲學史）：<br>
+      <b>評鑑和賦予</b> <span class="rg-arrow">→</span> <b>四種愛的理想</b></div>
+    <div class="rg-line">如想<b>按時序</b>（由古希臘至現代，跟隨分享者的時序）：<br>
+      <b>四種愛的理想</b> <span class="rg-arrow">→</span> <b>評鑑和賦予</b></div>
+  </div>
+</div>
+
+<nav class="session-nav">
+  <a href="#" class="active" data-target="s2">
+    <span class="tab-title">評鑑和賦予</span>
+    <span class="tab-date">第二場 · 4月11日</span>
+  </a>
+  <a href="#" data-target="s1">
+    <span class="tab-title">四種愛的理想</span>
+    <span class="tab-date">第一場 · 3月13日</span>
+  </a>
+</nav>
+
+<main class="content">
+
+  <article class="section active" id="s2">
+
+    <h1 class="session-title">評鑑和賦予</h1>
+
+    <a class="youtube-fallback" href="https://youtu.be/p7xhRwjsk68" target="_blank" rel="noopener">
+      <div class="youtube-fallback-icon">
+        <svg viewBox="0 0 24 24"><path d="M23.5 6.2c-.3-1-1.1-1.8-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6c-1 .3-1.8 1.1-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6c1-.3 1.8-1.1 2.1-2.1.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      </div>
+      <div class="youtube-fallback-info">
+        <div class="yf-title">於 YouTube 收聽本場錄音</div>
+        <div class="yf-sub">評鑑和賦予 · 4月11日分享</div>
+      </div>
+      <div class="youtube-fallback-arrow">›</div>
+    </a>
+    <p class="youtube-caption">鳴謝音樂情人、禁毒大使聲音演繹</p>
+
+    <div class="section-divider">
+      <span class="divider-line"></span>
+      <span class="divider-label">導 讀</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p>今晚要分享嘅係一本關於愛情嘅書，呢本書係出自一位美國哲學家嘅手筆。喺一篇訪問入面，佢話寫呢本書嘅動機係，年輕嘅時候佢嘅家人都同佢講「阿星，你應該要更加識得去愛人」。</p>
+
+    <p>呢個問題令佢非常之困擾，為咗面對自己嘅呢份不足，所以佢希望去研究愛呢一樣嘢。</p>
+
+    <p>阿星係哈佛畢業嘅分析哲學博士，於是起初佢嘗試用自己嘅專長去分析咩係愛，但寫出嚟嘅內容又長又沉，連佢自己都頂唔順。結果，佢決定改變思路，由追溯愛呢個概念嘅思想史出發，用每個時代入面關於愛嘅藝術作品去尋求啟發。而呢個旅程一諗就諗咗 30 年，直到 1984 年佢終於寫成佢嘅第一本書。</p>
+
+    <p>當佢準備投稿出版嘅時候，佢身邊嘅哲學系教授同事個個都同佢講「阿星，你竟然寫埋愛情呢啲咁膚淺嘅 <span class="latin-font">topic</span>，係咪唔想再喺哲學界入面搵食？」</p>
+
+    <p>但最終佢唔單止出版咗一本，而係跟住嗰 3 年再出多兩本，最後總共寫咗 3 冊。</p>
+
+    <p>到底係乜嘢驅使阿星呢一系列嘅舉動，或者我哋永遠無從得知。但我哋知道嘅係，阿星嘅太太阿菲係一位歌劇演員，而阿星話佢三冊書嘅寫作過程係，佢瞓喺床度口述畀佢太太聽，而阿菲經常都唔同意阿星嘅諗法，於是佢哋會一齊去討論當中嘅內容。有時阿星會用咗阿菲嘅意見，有時阿星又會堅持自己嘅見解，所以呢三冊書可以話係佢同太太嘅愛情結晶品。</p>
+
+    <div class="sep">❖</div>
+
+    <p>一本 40 年前嘅書所講嘅愛情觀，對於現代人仲有無意義？我哋不妨藉著以下對比去細味一下：</p>
+
+    <div class="contrast-grid">
+      <div class="contrast-item">
+        <div class="contrast-they">
+          <span class="contrast-label">現代觀點</span>
+          有人話，真正嘅愛情需要除低嗰副美化對方嘅濾鏡。
+        </div>
+        <div class="contrast-he">
+          <span class="contrast-label">Singer 認為</span>
+          愛人嘅眼眸就好似畫家一樣，佢比任何人都更用心、更清楚咁睇到對方，<b>但佢選擇有意識地重塑現實。</b>
+        </div>
+      </div>
+      
+      <div class="contrast-item">
+        <div class="contrast-they">
+          <span class="contrast-label">現代觀點</span>
+          有人話，愛情需要雙向奔赴、真愛係無條件地付出。
+        </div>
+        <div class="contrast-he">
+          <span class="contrast-label">Singer 認為</span>
+          想要回報你收到嘅價值叫做「感恩」，試圖給予超過對方所提供嘅叫做「慷慨」，因為愛係自然而發、不經計算。
+        </div>
+      </div>
+
+      <div class="contrast-item">
+        <div class="contrast-they">
+          <span class="contrast-label">現代觀點</span>
+          有人話，愛是最大權利、真愛是永不死、<span class="latin-font">Love conquers all</span>。
+        </div>
+        <div class="contrast-he">
+          <span class="contrast-label">Singer 認為</span>
+          <b>愛往往係不智嘅、有時係有害嘅，甚至乎係站在瘋狂嘅邊緣</b>，但愛一個人，始終係無對錯之分。
+        </div>
+      </div>
+
+      <div class="contrast-item">
+        <div class="contrast-they">
+          <span class="contrast-label">現代觀點</span>
+          有人話，愛情只係一場騙局、一種為咗驅動人類去繁殖嘅計謀、你以為你愛一個人感覺，只不過係自私的基因千萬年嚟演化嘅策略。
+        </div>
+        <div class="contrast-he">
+          <span class="contrast-label">Singer 認為</span>
+          感覺到愛可能只係生物本能，<b>但人類彷彿就係要為咗追尋理想的愛而活。</b>
+        </div>
+      </div>
+    </div>
+
+    <p>說了再見，就會再見。今晚，同你一齊探索最浪漫嘅現實主義者，對於愛嘅理想。</p>
+
+    <div class="section-divider">
+      <span class="divider-line"></span>
+      <span class="divider-label">正 文</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p>今晚繼續嘗試分享美國哲學家 <span class="latin-font">Irving Singer</span> 嘅 <span class="latin-font">The Nature of Love</span> 第一冊。喺上一場嘅分享，<span class="latin-font">Singer</span> 帶領我哋一路由柏拉圖嘅希臘哲學去到馬丁路德嘅基督教神學，橫跨二千多年嘅歷史去探索關於理想的愛嘅演變。而今日我哋就番到旅程嘅起點，回歸作者寫呢本書嘅時候真正嘅第一章。</p>
+
+    <p>到底愛嘅本質係乜嘢？我哋首先由釐清平日我哋用「愛」呢個字嘅意思開始。愛有時係指非常喜歡 (<span class="latin-font">liking</span>)，例如一個人話佢愛佢食緊嗰塊嘉頓雜餅。而另一啲時候，愛係指一種無法自拔嘅渴望 (<span class="latin-font">desire</span>)，例如一個男人話佢無法停止佢對自己女神嘅想法。但 <span class="latin-font">Singer</span> 認為以上嘅例子都係「愛」呢個字嘅一種誤用。因為愛首先係對被愛嘅人或者事物嘅正面回應，<b>而愛以一種獨特嘅方式去肯定被愛嘅對象嘅美好。</b>但非常鍾意一樣嘢，並不等於我哋認同佢嘅好。而有時一樣嘢之所以令人沉迷，往往係因為佢令我哋感到痛苦 (<span class="latin-font">feel bad</span>)。</p>
+
+    <p>當我哋話愛一個人或者事物嘅時候，更加多嘅時候係暗示一種我哋珍視、愛護、在乎嘅行為，而所有呢啲動作都構成咗一種評估價值嘅模式。</p>
+
+    <div class="concept">
+      <div class="concept-title">評鑑 <span class="latin-font">Appraisal</span></div>
+      <p>基於各式事實去評估價值嘅方式——包含客觀條件、個人喜好、需求與慾望的綜合考量。</p>
+    </div>
+
+    <p>何謂評估價值？大家不妨回想下你當初選擇參加「書識圈」呢個讀書會嘅考慮。你首先會考慮一啲事實：例如書識圈嘅 <span class="latin-font">IG</span> 有幾多追蹤者、佢哋嘅場地係咪真係咁舒適？然後我哋會考慮 50 蚊以一個讀書會嚟講係咪屬於合理定價？呢種基於各式事實去評估價值嘅方式，我哋叫做評鑑 (<span class="latin-font">Appraisal</span>)。而 50 蚊呢個定價係客觀而且可以被驗證嘅，我哋可以通過比較其他相似條件嘅讀書會去得出結論。</p>
+
+    <p>但就算我哋確立咗 50 蚊係市價都好，我哋都會問自己：呢個價錢對我而言值唔值？啲參加者分享嘅書係咪令我有興趣？南洋中心呢個地方離我公司有幾遠？可以同行銷專家、哲學家交流，對我嚟講有幾重要？ 呢一啲關於我哋自身嘅喜好 (<span class="latin-font">liking</span>)、需求 (<span class="latin-font">needs</span>)、欲求 (<span class="latin-font">wants</span>) 嘅考慮，往往先係我哋決定呢個讀書會對我哋有幾大價值嘅關鍵。呢一啲純粹建基於個人喜好嘅考慮，我哋稱之為個人評鑑 (<span class="latin-font">Individual Appraisal</span>)。原則上，呢種判斷一樣可以被驗證、亦都可以出錯：例如，今晚呢個分享又話講愛情，開頭 <span class="latin-font">Part 1</span> 形容到好似好浪漫，仲以為會好 <span class="latin-font">enjoy</span>，點知聽咗咁耐都仲喺度講經。</p>
+
+    <div class="concept">
+      <div class="concept-title">賦予 <span class="latin-font">Bestowal</span></div>
+      <p>並不依賴自身的需求或慾望是否被滿足，而是純粹因為愛上一個人或事物，從而為其創造出一種全新價值的模式。</p>
+    </div>
+
+    <p>但當我哋真正參加咗呢個書識圈、成為呢個圈嘅一份子之後，投入佢每一次活動嗰陣，奇妙嘅事情似乎開始發生。呢個圈似乎成為咗我哋在乎嘅地方、情感生活嘅一部分。就算嗰一場讀書會嘅書我未必有興趣，或者又聽到某位書友重施故技，用佢嘅套路去分享一本佢未睇過嘅書都好，我哋都好似有一種承諾、一種責任、一種關心去參與呢一個地方。</p>
+
+    <p>喺呢一個情況之下，呢一個書識圈對我哋嘅價值，似乎已經超出咗任何客觀或者個人評鑑可以解釋嘅範疇。<b>呢種並不依賴我哋自身嘅喜好或需求有冇被滿足，而係純粹因為我哋愛上一件事、一個人，從而為佢創造出一種新價值嘅模式</b>，就叫做賦予 (<span class="latin-font">Bestowal</span>)。</p>
+
+    <p><span class="latin-font">Singer</span> 認為人與人之間嘅愛情，亦都同樣地出於「評鑑」同「賦予」兩者互相交織之中。</p>
+
+    <p>無論有意抑或無意都好，我哋無時無刻都會評鑑身邊嘅人——佢靚唔靚、叻唔叻、對我好唔好。客觀條件好嘅人通常更加容易被大眾所欣賞，但我哋自己真正在意嘅人，往往係嗰個滿足我哋個人評鑑嘅人。我哋會愛上一個人，總係因為佢身上有一啲條件、一啲特質滿足我嘅喜好同需求。所以，有人話愛情嘅出現就係當你搵到一個 <span class="latin-font">"perfect for me"</span> 嘅人，嗰個 <span class="latin-font">tick</span> 晒你張 <span class="latin-font">checklist</span> 嘅白馬王子、真命天女。</p>
+
+    <p>但 <span class="latin-font">Singer</span> 認為，呢種只問「你能夠如何滿足我」嘅評鑑，並唔係愛嘅態度。因為當我哋真正愛一個人嘅時候，我哋會反過嚟問：「我能夠如何為佢所用？」我哋會賦予佢一種重要性，而呢種重要性唔取決於佢有幾靚、幾叻、或者對我有幾有用。<b>佢認為愛嘅出現，係當我哋自然而發地認為眼前呢一個人係 "perfect to me" 嘅人。</b>即使佢嘅缺點被其他人所鄙視，即使佢唔被世界認為值得愛，愛人仍然會話：「對我嚟講，佢係完美嘅。」</p>
+
+    <p>佛洛伊德認為愛侶之間嘅呢句「完美」，正正就係愛情令人盲目嘅證明，因為我哋總係高估對方嘅價值。但 <span class="latin-font">Singer</span> 認為，愛人們並非經過客觀分析得出「此人完美」嘅結論。佢哋係用一種特殊嘅意圖去用呢個字，<b>「完美」喺呢度嘅意思係「我拒絕放手」。</b></p>
+
+    <p>當一個畫家畫畫嘅時候，佢會好專注咁觀察對象嘅特質，呢啲特質美醜與否佢都會一一留意得到。但當佢落筆嗰一刻，佢會通過佢嘅想像力去重構眼前呢一個人，佢可能會選擇性咁放大一啲優點，隱去一啲缺點。佢最終嘅作品唔係單純喺畫紙上再現呢個人，而係一種創造性嘅重構。</p>
+
+    <p>佛洛伊德所關心嘅係愛之中「評鑑」嘅面向，你的確可能高估咗一幅畫嘅市場價值，或者誤判咗自己某啲需要嘅重要性。但愛之中「賦予」嘅面向唔存在「出錯」呢回事。<b>你唔可能「錯誤地」愛一個人，一如你唔可能「錯誤地」畫一幅畫。</b>你幅畫可能好醜、可能唔明智、甚至可能得罪人，但佢唔係一個「錯誤嘅判斷」。同樣，你嘅愛可能係有害嘅、不明智嘅、甚至係不道德嘅——但佢唔係一個認知上嘅錯誤。<b>因為喺賦予入面，係估值活動本身創造咗價值。</b></p>
+
+    <div class="sep">❖</div>
+
+    <p>你可能會問，純粹出於賦予而生嘅愛，係咪更加高尚更加純粹？</p>
+
+    <p>但愛要求我哋去了解，去關注眼前呢個獨一無二嘅人，如果我哋唔通過評鑑去認清佢嘅性格、佢嘅優點同缺點，我哋就無法賦予一種超越評鑑嘅價值。<b>盲目而脫離現實嘅賦予，往往只係一種出於自身幻想嘅投射，而非出於想像力嘅加冕。</b></p>
+
+    <p>而愛嘅態度所包含嘅個人評價，可能比任何其他態度都更多，而唔係更少。否則，一個必須從自己觀點出發嚟作出回應嘅 <span class="latin-font">lover</span>，又點可能真正地關心佢嘅 <span class="latin-font">beloved</span> 呢？正所謂：</p>
+
+    <blockquote><p>「愛並沒有使我對你的缺點視而不見，但它使那些缺點變得可愛、可以去愛。」</p></blockquote>
+
+    <p>賦予 (<span class="latin-font">Bestowal</span>) 係咪必然係一種給予 (<span class="latin-font">Giving</span>)、包容、犧牲呢？<span class="latin-font">Singer</span> 認為不必然如此，賦予可以有好多唔同嘅形式或者強度。以下我直接引用書當中嘅文字：</p>
+
+    <blockquote><p>「透過關心被愛者嘅需求同利益，透過希望造福或保護佢，透過為佢嘅成就而感到欣喜，透過鼓勵佢獨立同時亦接受同支持佢嘅依賴，透過尊重佢嘅個體性，透過畀快樂佢，透過同佢共享快樂，透過喺佢出現時感到高興、當佢唔喺度時感到悲傷，透過同佢分享思想同情感，透過同情佢嘅軟弱同依靠佢嘅力量，透過發展共同嘅追求，透過感到有必要擴展雙方嘅共同體以容納其他人、使大家可以共同賦予價值，透過想要可以延續雙方愛情嘅孩子。」</p></blockquote>
+
+    <p>以上呢啲並唔係賦予嘅必要且充分嘅條件，但當呢啲行為出現，會令我哋有理由相信——賦予、愛，已經發生。</p>
+
+    <div class="sep">❖</div>
+
+    <div class="concept">
+      <div class="concept-title">祛魅 <span class="latin-font">Disenchantment</span> <span class="concept-tag">現代現象</span></div>
+      <p>現代社會運用科學與理性的視角解剖愛情，認為愛情那份令人上癮的「魅」等同於虛假的濾鏡與認知偏差，試圖消除其神秘感。</p>
+    </div>
+
+    <p>《愛的本質》嘅第一冊寫於 1984 年，<span class="latin-font">Singer</span> 話佢寫呢本書嘅時候，係希望能夠提出一種更加能夠回應現代人處境之下關於愛嘅理想。而 40 年後嘅現在，愛之中「評鑑」嘅面向因科學同科技嘅進步，變得比以往任何時候都更被重視，愛嘅發生條件亦似乎被解剖得一清二楚。你嘗試搜尋「愛情」呢兩個字嘅時候，關連嘅字眼似乎離不開以下呢啲概念：需求與供給、界線與邊界感、情緒價值、心理投射、依附理論、演化心理學。</p>
+
+    <p>呢一個時代對愛情嘅態度係「祛魅」(<span class="latin-font">Disenchantment</span>)。科學家一樣嘅理性思維、邏輯推演、抽象思考，當我哋要理解嘅對象係「愛情」呢個概念嘅時候可能係有益嘅。</p>
+
+    <p>但假如我哋要理解嘅對象係「另一個有血有肉嘅人」嘅話，似乎真正用到嘅並唔係理性的理，而係同理心的理。一種能夠易地而處、感同身受，想像自己喺對方嘅經歷之下會有嘅反應同感受嘅想像力。難怪 <span class="latin-font">Singer</span> 主張，愛情係想像力嘅一種分支。</p>
+
+    <div class="story-box">
+      <p>據講，佛洛伊德都曾經同佢自己個女講過童話故事。而當佢個女用閃閃發光嘅純真眼神問佛洛伊德：「呢個故仔係咪真架？」嘅時候，佢好冰冷地回答：「傻女，全部都係假架，作出嚟架咋。」當佛洛伊德見到佢個女嗰種由充滿童真、變成失望，繼而轉化成鄙視嘅眼神嗰陣，佢心入邊喺度諗：我今日又做咗一件好事，拯救咗一位少女將來免受精神失常之苦。</p>
+    </div>
+
+    <p>而 <span class="latin-font">Singer</span> 對呢個故事嘅評語係：<span class="latin-font">What an unimaginative child!</span> (多麼缺乏想像力的孩子！)</p>
+
+    <p>喺愛情之中，愛人彷彿將被愛嘅對象當成話劇當中嘅主角去看待，投以無上嘅關注，報以情感嘅投入，將演員臉容嘅不完美，當成佢真實存在感嘅證明。能夠將話劇中簡陋嘅佈景、虛構嘅情節，通過演員嘅臨在，當成彷彿現實般去看待，本身就係一種基於想像力嘅享受，一種有能力賦予價值嘅展現。<span class="latin-font">Singer</span> 認為人有能力憑著自身嘅本性去愛另一個人，而無需要依靠形而上嘅靈魂，或者無所不能嘅上帝。</p>
+
+    <p>喺現代行為經濟學嘅觀點當中，人普遍會大幅高估自己擁有嘅物品嘅價值，呢件事被認為係一種認知上嘅錯誤，係大腦嘅一個 <span class="latin-font">bug</span>。但珍視同愛惜一件屬於自己嘅事物，呢個行為本身，會唔會正正係使得人有能力去愛嘅一種強大機制？</p>
+
+    <p>愛情要求我哋對一個注定只能提供有限滿足感嘅凡人，創造並投以無上嘅價值。<b>難怪 Singer 形容去愛另一個人，本質上係一種投機，一種永遠充滿危險、站在瘋狂邊緣嘅行為。</b>你無法保證你嘅愛會得到回報，甚至無法保證你嘅愛唔會傷害你自己、傷害你嘅愛人、甚至乎係傷害呢個社會。</p>
+
+    <p>愛上另一個人，意味住我哋嘅世界得以擴展，將我哋所愛之人嘅快樂、痛苦、憂愁、哀傷都彷彿成為我哋自身感受嘅一部分。愛情從來並不保證只帶嚟正面嘅感受。但 <span class="latin-font">Singer</span> 話，冇咗愛，人生或者可以更加安全；<b>但冇咗愛嘅人生，可能根本唔值得去活。</b></p>
+
+    <div class="sep">❖</div>
+
+    <p>嚟到今晚呢場探索愛的本質嘅尾聲，似乎我哋仲有一個終極問題需要去解答。假如愛嘅本質係發現同創造價值，咁愛情本身嘅價值同意義又係乜嘢？</p>
+
+    <p>對於 <span class="latin-font">Irving Singer</span> 呢個願意為愛情去寫 3 冊書、超過一千頁紙嘅人，佢嘅答案非常出人意表。佢認為，愛情呢件事本身，並無一種內在、必然、而且不證自明嘅價值。但相信留心聽到呢個位嘅書友，大概都會了解到 <span class="latin-font">Singer</span> 呢個人嘅答案一定唔會止步於此。</p>
+
+    <p>而我希望跟住落嚟嘅回應，可以為呢個「愛情嘅魔幻被科學所殺死」，而戀愛嘅邂逅退化成只會發生於電話入面 <span class="latin-font">swipe left and right</span> 嘅過程，甚至連嗰份將你嘅愛人變得完美嘅想像力都可以由 <span class="latin-font">AI</span> 代勞嘅時代，帶嚟一點點浪漫。</p>
+
+    <p><span class="latin-font">Singer</span> 認為愛情之所以值得追尋嘅回答係：</p>
+
+    <blockquote><p>「人類呢個物種，縱使失去戲劇、失去繪畫、失去文學、失去音樂，依然可以存活。但假如人失去相愛嘅藝術，人就再不能稱之為人。因為愛嘅想像力，比任何想像力都要珍貴。因為唯獨喺愛之中，我哋先至有可能見到，真實嘅自己係一個點樣嘅人，同埋我哋可以成為一個點樣嘅人。」</p></blockquote>
+
+    <div class="section-divider">
+      <span class="divider-line"></span>
+      <span class="divider-label">結 語</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <div class="closing-poem">
+      <div class="en-line">Seeing you As Is, Affirming you As If...</div>
+      <div class="en-line">Loving you because of what you are,<br>Loving you as what you are.</div>
+      <hr>
+      <div class="zh-line">看見你如其所是；肯定你如其所願。</div>
+      <div class="zh-line">你可愛，所以愛你；愛你，所以你可愛。</div>
+    </div>
+
+    <p>多謝各位對今晚嘅分享賦予無比嘅耐性同專注。假如今晚專業情感本主持在場嘅話，相信佢會喺呢個 <span class="latin-font">moment cue</span> 一段感人嘅音樂做結尾。但我希望借呢個機會邀請大家運用自己嘅想像力，為呢段探索愛的本質嘅旅程配上一段你認為合適嘅背景音樂。</p>
+
+    <p>今晚嘅呢份稿，僅此獻給最浪漫嘅現實主義者——<span class="latin-font">Irving Singer</span>。</p>
+
+    <div class="back-to-top-banner">
+      <button class="back-to-top-btn back-to-top-trigger" aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24"><polyline points="6,15 12,9 18,15"/></svg>
+        回到頂部
+      </button>
+    </div>
+
+  </article>
+
+  <article class="section" id="s1">
+
+    <h1 class="session-title">四種愛的理想</h1>
+
+    <a class="youtube-fallback" href="https://youtu.be/kZq4WX4cvLU" target="_blank" rel="noopener">
+      <div class="youtube-fallback-icon">
+        <svg viewBox="0 0 24 24"><path d="M23.5 6.2c-.3-1-1.1-1.8-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6c-1 .3-1.8 1.1-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6c1-.3 1.8-1.1 2.1-2.1.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      </div>
+      <div class="youtube-fallback-info">
+        <div class="yf-title">於 YouTube 收聽本場錄音</div>
+        <div class="yf-sub">四種愛的理想 · 3月13日分享</div>
+      </div>
+      <div class="youtube-fallback-arrow">›</div>
+    </a>
+    <p class="youtube-caption">鳴謝音樂情人聲音演繹</p>
+
+    <div class="section-divider">
+      <span class="divider-line"></span>
+      <span class="divider-label">導 讀</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p>如果你有填書識圈嘅問卷，有一題係問你第一次參加書識圈嘅原因，當中有一個選項係：[情感出口] 走出失戀困局，尋求情感共鳴與新視角。</p>
+
+    <p>呢個選項似乎特別同其他選項格格不入，但經驗法則話畀我哋聽，<b>每個看似無厘頭的選項／規則嘅出現，背後都有一個令人「暖心」的故事。</b></p>
+
+    <p>相信所有人都曾經問過以下幾個關於愛情的問題：<br>
+    點解尋找愛如此困難？<br>
+    為何愛如此令人心碎？<br>
+    愛一個人是否有一個恰當或「正確」的方式？<br>
+    甚或一個更根本嘅問題，甚麼是愛？如果世上有 <span class="latin-font">"True Love"</span>，是否代表相應有 <span class="latin-font">"Fake Love"</span>？</p>
+
+    <p>我哋嘅教育入面，高中會同你辯論中學生應否談戀愛，初中開始已經會有性教育，但關於愛的教育則一直從缺。如果你嘗試由書本尋找答案，通常離不開以下 4 類，而今日分享的《愛的本質》，作者 <span class="latin-font">Irving Singer</span> 對這四類觀點提出了截然不同的回應：</p>
+
+    <div class="rebuttal-list">
+      <div class="rebuttal-item">
+        <div class="rebuttal-num">1</div>
+        <div class="rebuttal-myth">
+          <b>常見觀點：</b>愛係一種感覺，而 <span class="latin-font">Feel</span> 係無法被解釋的。
+        </div>
+        <div class="rebuttal-fact">
+          感受到愛的感覺可以係純粹嘅生物本能，但「關於愛」的概念並非憑空出現，不同時空文化脈絡之下嘅人，對於何謂愛嘅答案可以截然不同。
+        </div>
+      </div>
+      
+      <div class="rebuttal-item">
+        <div class="rebuttal-num">2</div>
+        <div class="rebuttal-myth">
+          <b>科學視角：</b>愛係可以被解釋的，我哋稱為愛的感覺無非就係血液中流動嘅荷爾蒙、神經細胞嘅電流，加上你童年嘅創傷。
+        </div>
+        <div class="rebuttal-fact">
+          科學家安於研究慾望的出現和滿足，但一如單純生物學的研究無法指引理想的人生的方向，單單了解愛在人身上運作的機制，並無法推導出「理想的愛應當是何種模樣」。
+        </div>
+      </div>
+
+      <div class="rebuttal-item">
+        <div class="rebuttal-num">3</div>
+        <div class="rebuttal-myth">
+          <b>技巧派：</b>愛即吸引力。每個追問愛情是何物嘅人，真正想知嘅其實只係「如何得到愛」，獲取愛的手段與技巧，先係真正值得花精力去研究。
+        </div>
+        <div class="rebuttal-fact">
+          知道愛通常在何種前提和狀況下發生，同「愛的本質是甚麼」係兩個截然不同嘅問題。<b>假如愛另一個人單純係滿足自己的手段，咁你並非「愛」一個人，而係「用」一個人。</b>
+        </div>
+      </div>
+
+      <div class="rebuttal-item">
+        <div class="rebuttal-num">4</div>
+        <div class="rebuttal-myth">
+          <b>《愛的藝術》Erich Fromm：</b>講咗好多，但又好似無確實講咗啲乜，因為「愛只能是一種屬於每個人自己的體驗」。
+        </div>
+        <div class="rebuttal-fact">
+          因為愛要求我哋對稱之為「另一個人」的模糊複雜性（<span class="latin-font">vague complexity</span>）產生興趣，難怪愛人們聽起來像是形上學家，玄而又玄。
+        </div>
+      </div>
+    </div>
+
+    <p>短短幾分鐘就辣㷫晒所有人，會做呢啲嘢嘅人通常就只有哲學家。所以今日嘗試分享嘅就係美國哲學家 <span class="latin-font">Irving Singer</span> 嘅 <span class="latin-font">The Nature Of Love</span>，愛的本質嘅第一冊：由柏拉圖到路德。</p>
+
+    <div class="section-divider">
+      <span class="divider-line"></span>
+      <span class="divider-label">正 文</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p><span class="latin-font">The Nature Of Love</span> 係一本探索人類歷史上各種關於「理想的愛」嘅書，<span class="latin-font">Singer</span> 開宗明義就係要探索男女之間嘅浪漫愛，但佢表示要說明呢一個概念嘅演變，需要過千頁嘅文字去闡述。而佢嘅第一冊就由公元前四百年嘅柏拉圖開始，再以十六世紀神學家馬丁路德作結。</p>
+
+    <p><span class="latin-font">Singer</span> 認為無論哲學家或神學家都選擇性地將佢哋生命中一部分嘅經驗抽取出嚟，將某一種價值賦予最高嘅重要性。<b>當回答點為之理想的愛嘅時候，其實就係對你心中「何為理想人生」嘅叩問。</b></p>
+
+    <div class="concept">
+      <div class="concept-title">愛欲 <span class="latin-font">Eros</span> <span class="concept-tag">希臘哲學</span></div>
+      <p>源自缺乏，渴望擁有，向上追尋可滿足自身欲望之物。</p>
+    </div>
+
+    <p>我哋就由關於愛情是甚麽嘅神話開始講起。</p>
+    
+    <div class="story-box">
+      <p>傳說中上古人類係有 4 隻手 4 隻腳、一條頸上邊有兩個頭。呢個時候嘅人類完美而強大，以致佢哋竟然出現想要推翻奧林匹斯眾神嘅想法。宙斯對此龍顏大怒，本想直接電死呢班傲慢嘅人類，但念在眾神依然要被人去服侍同膜拜，所以決定只係將人一分為二。於是乎，人終其一生嘅渴望就係尋找原本屬於自己的另一半，從而變得完整。正所謂「世間所有的相遇，都是久別重逢」。</p>
+    </div>
+
+    <p>以上故事出自柏拉圖筆下嘅《會飲篇》，當中描述一眾希臘嘅達官貴人聚首一堂 <span class="latin-font">party</span>，而佢嘅師傅蘇格拉底亦都受邀出席。作為餘興節目，眾人開始發表何為愛嘅演說，接近尾聲嘅時候雅典喜劇作家阿里斯托芬就即席創作出呢個神話。</p>
+
+    <p>而當眾人沉醉於浪漫氛圍之際，蘇格拉底一如以往開始佢嘅靈魂拷問：</p>
+
+    <div class="dialogue-box">
+      <div class="dialogue-line">
+        <span class="d-speaker">蘇格拉底：</span>
+        <span class="d-text">所以我哋愛另一個人，純粹因為佢本身就係我哋嘅一部分？</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="d-speaker">眾人：</span>
+        <span class="d-text">是的。</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="d-speaker">蘇格拉底：</span>
+        <span class="d-text">咁假如今日你隻手因病腐壞，醫生話你唔切咗隻手就會死，咁你會唔會切？</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="d-speaker">眾人：</span>
+        <span class="d-text">會。</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="d-speaker">蘇格拉底：</span>
+        <span class="d-text">我哋可否得出一個結論：人並非因為一樣嘢係自己一部分而愛佢？我哋愛佢係因為佢係好嘅（<span class="latin-font">good</span>），如果佢係壞嘅我哋就不愛？</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="d-speaker">眾人：</span>
+        <span class="d-text">不能同意更多。</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="d-speaker">蘇格拉底：</span>
+        <span class="d-text">而人嘅愛，目的就係將一樣好嘢據為己有？</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="d-speaker">眾人：</span>
+        <span class="d-text">絕對係。</span>
+      </div>
+    </div>
+
+    <blockquote><p>「等我哋總結下，愛 (<span class="latin-font">Eros</span>) 就係渴望可以永久地佔有善 (<span class="latin-font">The Good</span>)。」</p></blockquote>
+
+    <p>基於以上靈魂拷問嘅結論，柏拉圖推論出：愛是欲望，而欲望源自匱乏，故此愛即尋求獲得滿足自身缺乏的驅動力。</p>
+
+    <p>大家可能聽過一種後世人嘅演繹叫「柏拉圖式戀愛」，意指比起貪戀肉體更加著重對另一個人靈魂嘅渴望。但真正嘅柏拉圖式的愛雖然熱切，但既不浪漫亦不對世俗的人「專一」，而係理智的最高體現。</p>
+
+    <p>喺佢嘅世界觀入面，世上萬事萬物皆為一個完美的「理型世界」嘅投影，而人嘅靈魂係被困於我哋肉體之中，渴望回歸完美嘅理型世界。如果柏拉圖為你提供感情建議，佢會話假如你喜歡一個人係因為佢肉體之美，當你遇見另一具更美的肉體或原來的人年華老去，你應當毫不猶豫地換畫。<b>唯有對活生生的人嘅「不專一」，方能顯示你追求「美的理型」嘅專一。</b>有理由相信，當柏拉圖聽到李安納度對 25 歲以下肉體嗰份追求「美」的專一時，佢會喺理型世界中舉起大拇指。</p>
+
+    <p>愛欲假定人的欲望指向一個理想的終點，唯有當你擁有完美滿足你的事物並與其合一，你的欲望方可止息，<span class="latin-font">forever happy ever after</span>。對柏拉圖嚟講，呢個終點係形而上的抽象概念 <span class="latin-font">The Good</span> (善)，手段係追求智慧。對神學家嚟講，呢個終點係 <span class="latin-font">Summum Bonum</span> (至善)，亦即永恆不變始終完美的上帝，手段係行功德。</p>
+
+    <p>但如果我哋愛的對象係「人」，我哋必須要問，完美滿足我哋欲望的人是否存在？假定佢存在，人又是否會永恆不變？<b>物品可以被佔有，物質可以被融合，但人能否被另一個人佔有？</b>人與人的合一，是生活上的邊界的完全消弭，還是我哋精神上嘅身份認同由兩個「我」變成一個「我們」？</p>
+
+    <p>愛即匱乏，愛即佔有，愛欲 (<span class="latin-font">Eros</span>) 作為一種愛似乎好可怕，但假如抽走呢份永遠想要靠得更近、變得更加親密、永遠合一嘅原始渴望，愛又能否稱之為愛？</p>
+
+    <div class="concept">
+      <div class="concept-title">友愛 <span class="latin-font">Philia</span> <span class="concept-tag">亞里士多德</span></div>
+      <p>始於平等，互相關愛，水平延伸，但前提是雙方具備同等的高尚品格。</p>
+    </div>
+
+    <p>友愛的概念源自亞里士多德對佢師傅柏拉圖提出嘅愛欲嘅修正。佢為人比較實際，比起形而上嘅永恆靈魂，佢認為一個人嘅性格同德行係現實中相對不變嘅特質，而人之間嘅愛應當係相互而非單向。所以佢心中理想的愛，應當係互相關心對方的福祉，而不因任何從對方身上可以獲得嘅功利或者情緒價值。佢認為呢種完美嘅愛只會喺少數「有資格」嘅人之間出現，兩人必須平等地卓越、志趣相投及有共同美德、一同生活，出於理智而非善變嘅情感理由去互相選擇大家。</p>
+
+    <p>因為大家相似所以能互相理解、有所共鳴，因為平等先唔會變成單向的利用、先能夠互相回報。但現實兩人難以完全平等，所以佢引入愛需要公正。你能夠獲得嘅愛應該同你自身嘅品格成比例，所以假如雙方之間有品格上嘅差異，下位者必需對上位者投放更加多嘅愛以作補償。</p>
+
+    <p>但一個理智的人要用何種算式，先可以得出「不加利用地愛人」呢個答案？亞里士多德嘅回答係，正因為大家平等地映射出相互嘅美德，所以我能夠喺呢個「他人」身上見到「自己」，用佢嘅原話就係 <span class="latin-font">another-self</span>。而人係社會動物，與人互動係人類本性。而且比起觀察自己，人更加善於觀察他人，<b>選擇一個平等而相似的人，我哋可以更加好地睇到自身嘅美德，於是愛他人就如同愛自己嘅延伸一樣。</b></p>
+
+    <p>互惠、不以他人為手段、共同生活，亞里士多德心中嘅愛係一種理性嘅最高實踐，但為咗堅持呢份愛係出於純粹嘅理智而不包含激情，佢又無可避免地得出 <span class="latin-font">Philia</span> 必需平等及出於愛自己嘅延伸。</p>
+
+    <p>我哋似乎有兩個問題需要追問：</p>
+
+    <p>第一，無錯，自愛應該係愛其他人嘅基礎，但我哋愛另一個人係咪應該包含他人與我不同之處、包括佢嘅獨特同獨立性；而非單純因為佢同我相似，或者通過佢眼中嘅倒影所映射出關於我自身嘅美與善？否則呢份愛是否只係一種兜個大圈嘅自戀？</p>
+
+    <p>第二，假如愛只能畀「值得愛」的人，或只能畀等值於他人「美德」配得上嘅愛，我哋是否扼殺愛令「不值得／不配得」呢份愛嘅人成長嘅可能性？</p>
+
+    <div class="concept">
+      <div class="concept-title">忠愛 <span class="latin-font">Nomos</span> <span class="concept-tag">猶太-基督教</span></div>
+      <p>完全、自願、非理性的信任，意志的順從，甘願放棄所有以示你更重要。</p>
+    </div>
+
+    <p><span class="latin-font">Nomos</span> 一般譯為律法／正義，通常宗教入面一般都有「善有善報，惡有惡報」嘅概念，但係猶太-基督教入面，<span class="latin-font">Nomos</span> (忠愛) 意味通過完全放棄自我，先能夠恰當地去回應上帝嘅愛。</p>
+
+    <p>希臘哲學入面，蘇格拉底之死係一個經典篇章。佢喺雅典法庭因莫須有的罪名受審並被判死刑，然而佢拒絕逃獄。佢主張雖然佢係無辜，但佢嘅理性話畀佢知呢埸審判符合國家法律，所以認同並選擇忠於法律。言下之意，蘇格拉底內心依然有一把微小的聲音去說「不」。</p>
+
+    <p>對比之下，舊約聖經《約伯記》記載一個咁嘅故事：上帝認為約伯是「一個完全正直的人」，而約伯本身亦因為遵守律法同行事公義而獲得獎賞、書中寫道：「約伯生活幸福...家道豐富，牛畜成群，僕婢盈門，然而他並不崇尚物質，為人樂善好施」。但上帝卻無緣無故地降災於佢，僅僅為向撒旦證明在任何情況下約伯都不會失去信仰，包括使他的 10 個子女全數罹難、家財盡失、全身皮膚潰爛，甚至連約伯老婆都忍唔住對約伯講：「你仍然持守你的忠誠嗎？你棄掉上帝，死了吧！」</p>
+
+    <p>故事最後約伯受到獎賞並非因為守法，而係佢認識到喺上帝嘅無邊權能面前、人嘅一切都係虛無，承認自己喺全能者面前的卑賤、放棄自己嘅意志、全然順服、心甘情願咁接受無緣無故的苦難方為恰當愛神的方式。</p>
+
+    <blockquote><p>「以色列啊，你要聽！耶和華我們上帝是獨一的主；你要盡心、盡性、盡意、盡力愛主你的上帝。」</p></blockquote>
+
+    <p>係聖經中關於愛的最大誡命中的第一條，亦都係二戰嘅時候，年老嘅猶太人行入納粹德國嘅毒氣室時，帶著勝利甚至是近乎喜悅咁互相吟唱嘅說話。要知道猶太教本身並無死後世界或天堂的概念，所以佢哋對神嘅愛係無任何未來福祉的保證，而係對上帝絕對的信任與良善嘅依賴。<b>或許正正係呢種鬆開對荒謬世界說「不」嘅拳頭，選擇對殘酷嘅命運張開雙手說「是」嘅態度，反而為人帶來最深嘅安心感。</b></p>
+
+    <p>服從、默許、信任、意志的屈服，猶太-基督教嘅忠愛將所有愛之中「順服」(<span class="latin-font">Submission</span>) 嘅元素理想化，要求愛另一個人就係給予我哋自己。我哋向另一個人順服，意義在於我哋不為自私嘅目的而利用他人。<b>一個任性妄為嘅人係無法愛人，因為如果你要對另一個人 Say Yes、有時你係需要對自己 Say No。</b></p>
+
+    <div class="concept">
+      <div class="concept-title">聖愛 <span class="latin-font">Agape</span> <span class="concept-tag">基督教</span></div>
+      <p>純粹自發，毫無條件地降下愛，白白的賦予，不問你是否值得。</p>
+    </div>
+
+    <p>回到最開初柏拉圖嘅論述「愛即匱乏」，完美無缺的神為何要愛人？基督教嘅答案好簡單同時亦都好唔簡單，因為神是愛 (<span class="latin-font">God is Love</span>)。唔同嘅神話同宗教都會有「愛神」或者「對人有愛心的神」嘅描述，包括猶太教嘅上帝都一樣。但唯獨基督教，新約聖經中約翰福音寫下呢一句「神是愛」，令佢嘅哲學意涵變得截然不同。愛可以係一種態度、一種現像、一種理想，但始終係一個抽象概念，當宣稱一個實體等於一個概念係咩意思呢？</p>
+
+    <p>當代神學家尼格倫 (<span class="latin-font">Anders Nygren</span>) 為呢份聖愛 <span class="latin-font">Agape</span> 嘅內涵劃下四點描述：</p>
+
+    <ol>
+      <li><b>無動機 (<span class="latin-font">Unmotivated</span>)</b>：上帝嘅愛就好似太陽發光一樣，不需要外界嘅理由。上帝愛世人，不是因為世人可愛，而是因為「上帝的本質就是愛」。</li>
+      <li><b>對價值漠不關心 (<span class="latin-font">Indifferent to value</span>)</b>：正如陽光雨水並非因你是好人或壞人而降下，聖人與罪人的差異在上帝無限嘅善面前根本不值一提。<b>上帝的愛不僅沒有原因，而且它隨風而逝，吹向祂想去的地方。</b></li>
+      <li><b>創造性 (<span class="latin-font">Creative</span>)</b>：為何上帝不問人的價值去愛人？因為世上所有事物的價值，皆源於上帝透過愛的創造，祂嘅聖愛係善嘅終極源泉。故沒有祂的愛，無嘢具有任何價值。</li>
+      <li><b>發起者 (<span class="latin-font">Initiator</span>)</b>：一切人神關係嘅起點，都必須由上帝神聖的愛單向降臨先得而成立，人只可能被動地接受，無法透過自身努力去靠近神。</li>
+    </ol>
+
+    <p>伽利略曾經講過，只要有一條足夠長嘅槓桿，佢就可以撬得郁地球。對基督徒而言，神愛本身就係一支無限槓桿，從永恆中推動著宇宙。因為神先愛世人，所以人變得有能力去愛人，為神的緣故去愛人亦即回應神愛嘅恰當方式。基督教提倡的愛打破咗封閉社會的高牆，並鼓勵我們的愛流向任何它能到達的地方。</p>
+
+    <p>然而將愛之中給予嘅面向理想化成聖愛 <span class="latin-font">Agape</span> 嘅同時，基督教似乎混淆咗幾個概念：即使再無詩意的心靈，都有過一種生命中某刻的美好似乎係一份我哋不配得到嘅「奇妙」(<span class="latin-font">wonderful</span>) 嘅感受。但將呢份愛歸因於一種只能通過「魔法」(<span class="latin-font">magical</span>) 般嘅奇蹟方可到達嘅境界，似乎係對人能夠喺人類本性內正確地去愛嘅絕望。而喺基督降臨俗世上教導人類如何去愛的過程中，亦似乎混淆咗「快樂地給予自我」同「自殺式的自我犧牲」。</p>
+
+    <p>喺愛之中，除咗純粹的「給予」(<span class="latin-font">Giving</span>)、仲必須要有「領受」(<span class="latin-font">Receiving</span>)，先能夠喺交換美好事物嘅過程中既滿足對方亦滿足自己。永遠單方面的給予，是否隱含一種權力同地位嘅不對等、一種潛在嘅蔑視？</p>
+
+    <p>或者基督教嘅聖愛起初只係人類大腦想像力嘅產物，但當人類共同去相信、去實踐，並因此改變咗彼此的心靈時，呢種愛就遠遠不止一種幻想，而係人類文化中最奇妙且令人欽佩嘅創造之一。</p>
+
+    <div class="section-divider">
+      <span class="divider-line"></span>
+      <span class="divider-label">小 結</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p>千幾年嚟，神學家一直嘗試調和，源自希臘哲學嘅 <span class="latin-font">Eros</span>、<span class="latin-font">Philia</span> 同源自猶太基督教嘅 <span class="latin-font">Nomos</span>、<span class="latin-font">Agape</span>。中世紀神學家聖奧古斯丁 (<span class="latin-font">St. Augustine</span>) 提出明愛 (<span class="latin-font">Caritas</span>) 呢個概念，喺呢個體系入面，上帝嘅聖愛提供恩典去淨化人類嘅愛欲，令靈魂可以超越世俗嘅貪婪，昇華去同上帝結合。</p>
+
+    <p>對此，十六世紀嘅馬丁路德 (<span class="latin-font">Martin Luther</span>) 提出激烈嘅反對。佢認為人性一早已經被原罪完全腐化、人妄想靠自己去愛嘅努力繼而攀附上帝係一種傲慢。而佢嘅方案係：人應該乖乖地接受自己係充滿罪惡、毫無價值嘅事實。而當一個人擁有信仰嘅時候，佢就只係扮演住一個被動嘅「容器」(<span class="latin-font">vessel</span>)，畀上帝純粹嘅聖愛由天堂流落嚟，穿過呢個信徒去服侍佢嘅鄰舍。</p>
+
+    <p>路德呢種「人類根本唔識愛，世上所有真正嘅愛都係上帝透過人去彰顯」嘅激進主張，喺無意之間帶出咗一個顛覆性嘅觀念：唔單止「神是愛」(<span class="latin-font">God is Love</span>)，反過來「愛即是神」(<span class="latin-font">Love is God</span>)。後來嘅浪漫主義者接手咗呢個觀念嘅同時，又失去咗對超越一切嘅上帝嘅信仰。基督教嘅上帝退咗場，但愛嘅絕對神聖性保留咗落嚟。於是、一個全新嘅觀念誕生：<b>令人變得神聖嘅唔再係上帝，而係單純地去經歷任何形式嘅愛。</b></p>
+
+    <p><span class="latin-font">Singer</span> 帶領我哋走過呢一趟跨越二千幾年，由希臘哲學過渡到基督教神學嘅旅程，似乎可以歸納成：到底人愛神係為咗滿足自已，還是愛上帝本身就係最終目的？對我哋現代人嚟講，可以將「神／上帝」代換做「另一個人」再問一次。</p>
+
+    <p>我嘗試強行引用書入面猶太教拉比嘅說話，等大家自行演繹：</p>
+    
+    <blockquote><p><span class="latin-font">"If I am not for myself, who will be for me? But if I am only for myself, what am I?"</span></p></blockquote>
+
+    <div class="sep">❖</div>
+
+    <p>咁 <span class="latin-font">Irving Singer</span> 本人對於愛的本質又有咩高見？同呢二千多年嘅愛的演變又有咩關係？敬請留意下回分解。</p>
+
+    <div class="back-to-top-banner">
+      <button class="back-to-top-btn back-to-top-trigger" aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24"><polyline points="6,15 12,9 18,15"/></svg>
+        回到頂部
+      </button>
+    </div>
+
+  </article>
+
+</main>
+
+<button class="scroll-fab" id="scrollFab" aria-label="Scroll down">
+  <svg viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg>
+</button>
+
+<footer class="footer">
+  愛的本質 · <span class="latin-font">The Nature of Love · Irving Singer</span><br>
+  書識圈讀書會 2026
+</footer>
+
+<script>
+(function() {
+  // ═══ FLOATING SCROLL BUTTON ═══
+  var fab = document.getElementById('scrollFab');
+  var scrollStep = Math.round(window.innerHeight * 0.82);
+  var atBottom = false;
+
+  function updateFab() {
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    var docH = document.documentElement.scrollHeight;
+    var winH = window.innerHeight;
+    
+    if (docH <= winH + 50) { 
+      fab.classList.remove('visible'); 
+      return; 
+    }
+    
+    fab.classList.add('visible');
+    
+    if (scrollY + winH >= docH - 50) {
+      atBottom = true; fab.classList.add('at-bottom');
+    } else {
+      atBottom = false; fab.classList.remove('at-bottom');
+    }
+  }
+
+  fab.onclick = function() {
+    if (atBottom) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else window.scrollBy({ top: scrollStep, behavior: 'smooth' });
+  };
+
+  window.addEventListener('resize', function() {
+    scrollStep = Math.round(window.innerHeight * 0.82);
+    updateFab();
+  });
+
+  // ═══ BACK-TO-TOP INLINE BUTTONS ═══
+  var backToTopBtns = document.querySelectorAll('.back-to-top-trigger');
+  for (var b = 0; b < backToTopBtns.length; b++) {
+    backToTopBtns[b].onclick = function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  }
+
+  // ═══ SCROLL EVENTS ═══
+  var progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', function() {
+    updateFab();
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? (scrollY / docH) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  });
+  // Trigger once on load
+  setTimeout(updateFab, 100);
+
+  // ═══ SESSION TABS ═══
+  var links = document.querySelectorAll('.session-nav a');
+  for (var i = 0; i < links.length; i++) {
+    links[i].onclick = function(e) {
+      e.preventDefault();
+      var targetId = this.getAttribute('data-target');
+      for (var j = 0; j < links.length; j++) links[j].classList.remove('active');
+      var secs = document.querySelectorAll('.section');
+      for (var j = 0; j < secs.length; j++) secs[j].classList.remove('active');
+      this.classList.add('active');
+      document.getElementById(targetId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(updateFab, 400);
+    };
+  }
+
+  // ═══ FONT SIZE STEPPER ═══
+  var currentSize = 18;
+  var sizeLabel = document.getElementById('fontSizeLabel');
+  document.getElementById('fontDec').onclick = function() {
+    if (currentSize > 14) {
+      currentSize--;
+      document.documentElement.style.fontSize = currentSize + 'px';
+      sizeLabel.textContent = currentSize;
+    }
+  };
+  document.getElementById('fontInc').onclick = function() {
+    if (currentSize < 24) {
+      currentSize++;
+      document.documentElement.style.fontSize = currentSize + 'px';
+      sizeLabel.textContent = currentSize;
+    }
+  };
+
+  // ═══ DARK MODE ═══
+  var themeBtn = document.getElementById('themeToggle');
+  var isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function applyTheme(dark) {
+    if (dark) {
+      document.body.classList.add('dark-mode');
+      themeBtn.textContent = '\u2600';
+    } else {
+      document.body.classList.remove('dark-mode');
+      themeBtn.textContent = '\u263D';
+    }
+  }
+  applyTheme(isDark);
+  themeBtn.onclick = function() { isDark = !isDark; applyTheme(isDark); };
+})();
+</script>
+</body>
+</html>
